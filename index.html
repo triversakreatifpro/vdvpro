@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VDV FH UNSRAT - Portal Organisasi</title>
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Konfigurasi Tailwind Custom Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        red: { 950: '#450a0a', 900: '#7f1d1d' },
+                        amber: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' },
+                        stone: { 900: '#1c1917', 100: '#f5f5f4' }
+                    },
+                    fontFamily: {
+                        serif: ['Georgia', 'serif'],
+                        sans: ['ui-sans-serif', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-stone-100 text-stone-900 font-sans flex flex-col min-h-screen">
+
+    <!-- NAVBAR -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-red-950 border-b-4 border-amber-600 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center cursor-pointer group" onclick="navigateTo('home')">
+                    <div class="relative w-12 h-12 mr-3 bg-white rounded-full flex items-center justify-center overflow-hidden border-2 border-amber-500 shadow-lg group-hover:scale-105 transition">
+                        <img src="logo.jpg" alt="VDV Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<i data-lucide=\'scale\' class=\'text-red-900 w-6 h-6\'></i>'">
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-wider font-serif text-white group-hover:text-amber-400 transition">VDV FH UNSRAT</h1>
+                        <p class="text-[10px] text-amber-500 tracking-[0.2em] uppercase font-medium">Verein Der Verfahrensrecht</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-1" id="desktop-menu">
+                    <button class="nav-btn active" onclick="navigateTo('home')">Beranda</button>
+                    <button class="nav-btn" onclick="navigateTo('about')">Profil</button>
+                    <button class="nav-btn" onclick="navigateTo('agendas')">Agenda</button>
+                    <button class="nav-btn" onclick="navigateTo('mubes')">Mubes</button>
+                    
+                    <div class="ml-4 pl-4 border-l border-red-800 flex items-center" id="auth-container">
+                        <!-- Content injected by JS (Login Button or User Profile) -->
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button onclick="toggleMobileMenu()" class="p-2 text-amber-500 hover:text-white">
+                        <i data-lucide="menu" class="w-8 h-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-red-950 border-t border-red-900 animate-fade-in-down px-4 pt-2 pb-6 space-y-2">
+            <button class="mobile-nav-btn" onclick="navigateTo('home')">Beranda</button>
+            <button class="mobile-nav-btn" onclick="navigateTo('about')">Profil & Sejarah</button>
+            <button class="mobile-nav-btn" onclick="navigateTo('agendas')">Agenda Kegiatan</button>
+            <button class="mobile-nav-btn" onclick="navigateTo('mubes')">E-Voting & LPJ</button>
+            <div id="mobile-auth-container" class="mt-4"></div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow pt-28 pb-12 px-4 relative">
+        
+        <!-- Loading Spinner -->
+        <div id="loading-screen" class="fixed inset-0 bg-stone-900 z-[60] flex items-center justify-center text-amber-500">
+            <div class="flex flex-col items-center animate-pulse">
+                <i data-lucide="scale" class="w-16 h-16 mb-4"></i>
+                <p class="font-serif tracking-widest text-sm">MEMUAT SISTEM VDV...</p>
+            </div>
+        </div>
+
+        <!-- SECTION: HOME -->
+        <section id="home" class="page-section animate-fade-in-up">
+            <!-- Hero -->
+            <div class="relative bg-stone-900 h-[500px] flex items-center justify-center overflow-hidden mb-16 rounded-b-[3rem] shadow-2xl mx-auto max-w-7xl">
+                <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80')] bg-cover bg-center opacity-30"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-red-950 via-red-900/80 to-transparent mix-blend-multiply"></div>
+                
+                <div class="relative z-10 text-center px-4 max-w-4xl">
+                    <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-white p-1 shadow-2xl border-4 border-amber-500 animate-float">
+                        <img src="logo.jpg" class="w-full h-full object-cover rounded-full" onerror="this.src='https://ui-avatars.com/api/?name=VDV&background=7f1d1d&color=fff'">
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-bold font-serif text-white mb-4 tracking-tight drop-shadow-md">
+                        Verein Der <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">Verfahrensrecht</span>
+                    </h1>
+                    <p class="text-lg md:text-2xl text-stone-200 font-light mb-8 max-w-2xl mx-auto leading-relaxed">
+                        Integritas dalam Prosedur, Kualitas dalam Praktik. Wadah pencetak litigator handal Fakultas Hukum Unsrat.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <button onclick="navigateTo('agendas')" class="bg-amber-600 hover:bg-amber-700 text-white px-8 py-3.5 rounded-full font-bold shadow-lg transition transform hover:-translate-y-1 flex items-center justify-center">
+                            <i data-lucide="calendar" class="mr-2 w-5 h-5"></i> Agenda Terbaru
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="max-w-7xl mx-auto px-4 -mt-24 relative z-20 mb-20 grid md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-red-900 p-8 rounded-2xl shadow-xl transform hover:-translate-y-2 transition duration-300 text-white relative overflow-hidden group">
+                    <i data-lucide="file-text" class="w-14 h-14 bg-white/20 p-3 rounded-xl mb-4 backdrop-blur-sm"></i>
+                    <h3 class="text-xl font-bold font-serif mb-2">Legal Drafting</h3>
+                    <p class="text-white/80 text-sm">Pelatihan intensif penyusunan berkas perkara Pidana & Perdata.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-amber-600 p-8 rounded-2xl shadow-xl transform hover:-translate-y-2 transition duration-300 text-white relative overflow-hidden group">
+                    <i data-lucide="gavel" class="w-14 h-14 bg-white/20 p-3 rounded-xl mb-4 backdrop-blur-sm"></i>
+                    <h3 class="text-xl font-bold font-serif mb-2">Moot Court</h3>
+                    <p class="text-white/80 text-sm">Simulasi persidangan semu dengan standar kompetisi nasional.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-stone-800 p-8 rounded-2xl shadow-xl transform hover:-translate-y-2 transition duration-300 text-white relative overflow-hidden group">
+                    <i data-lucide="users" class="w-14 h-14 bg-white/20 p-3 rounded-xl mb-4 backdrop-blur-sm"></i>
+                    <h3 class="text-xl font-bold font-serif mb-2">Kaderisasi</h3>
+                    <p class="text-white/80 text-sm">Membangun mentalitas yuris yang disiplin dan beretika.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: ABOUT -->
+        <section id="about" class="page-section hidden max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-amber-600 font-bold tracking-widest uppercase text-sm">Tentang Kami</span>
+                <h2 class="text-4xl font-serif font-bold text-stone-900 mt-2">Sejarah & Struktur Organisasi</h2>
+                <div class="w-24 h-1 bg-red-900 mx-auto mt-4 rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-amber-100 rounded-tr-[4rem] rounded-bl-[4rem] transform -rotate-2"></div>
+                    <img src="https://images.unsplash.com/photo-1589578527966-fd7105698a39?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" class="relative rounded-tr-[3rem] rounded-bl-[3rem] shadow-2xl border-4 border-white">
+                </div>
+                <div class="space-y-6 text-justify">
+                    <p class="text-stone-600 leading-loose">
+                        <strong class="text-red-900">Verein Der Verfahrensrecht (VDV)</strong> didirikan oleh <strong class="text-stone-900">Kak Ridwan Pasorong, S.H.</strong> dan rekan-rekan. Organisasi ini lahir dari kesadaran mahasiswa hukum akan pentingnya praktik litigasi di luar teori kelas.
+                    </p>
+                    <div class="flex gap-4 pt-4">
+                        <div class="border-l-4 border-amber-500 pl-4">
+                            <h4 class="font-bold text-stone-900">Visi</h4>
+                            <p class="text-sm text-stone-600">Unggul dalam Hukum Acara, Berintegritas Nasional.</p>
+                        </div>
+                        <div class="border-l-4 border-red-900 pl-4">
+                            <h4 class="font-bold text-stone-900">Misi</h4>
+                            <p class="text-sm text-stone-600">Pengembangan Hard Skill, Soft Skill & Korsa.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Struktur Organisasi Simple -->
+            <div class="bg-white rounded-3xl shadow-xl p-8 border border-stone-100 text-center">
+                <h3 class="text-2xl font-bold font-serif text-stone-800 mb-10">Struktur Kepengurusan</h3>
+                <div class="flex flex-col items-center space-y-4">
+                    <div class="bg-stone-800 text-white px-8 py-3 rounded-xl font-bold shadow-lg">PELINDUNG (DEKAN)</div>
+                    <div class="h-6 w-0.5 bg-stone-300"></div>
+                    <div class="bg-red-900 text-white px-10 py-3 rounded-full font-bold text-lg shadow-xl">KETUA UMUM</div>
+                    <div class="h-6 w-0.5 bg-stone-300"></div>
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-4 w-full">
+                        <div class="divisi-box">Litigasi</div>
+                        <div class="divisi-box">Kompetisi</div>
+                        <div class="divisi-box">Kaderisasi</div>
+                        <div class="divisi-box">Humas</div>
+                        <div class="divisi-box">Danus</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: AGENDA -->
+        <section id="agendas" class="page-section hidden max-w-6xl mx-auto">
+            <h2 class="text-3xl font-serif font-bold text-center mb-10 text-stone-800">Agenda Kegiatan</h2>
+            <div class="flex flex-col md:flex-row gap-8">
+                <!-- Sidebar -->
+                <div class="md:w-1/4 space-y-2">
+                    <button onclick="renderAgendaDetail('VR')" class="agenda-btn active w-full text-left px-4 py-4 rounded-xl flex items-center bg-red-900 text-white shadow-lg">
+                        <i data-lucide="user-plus" class="mr-3"></i> VR (Recruitment)
+                    </button>
+                    <button onclick="renderAgendaDetail('VMCC')" class="agenda-btn w-full text-left px-4 py-4 rounded-xl flex items-center bg-white text-stone-600 hover:bg-stone-50">
+                        <i data-lucide="gavel" class="mr-3"></i> VMCC (Internal)
+                    </button>
+                    <button onclick="renderAgendaDetail('NMCC')" class="agenda-btn w-full text-left px-4 py-4 rounded-xl flex items-center bg-white text-stone-600 hover:bg-stone-50">
+                        <i data-lucide="award" class="mr-3"></i> NMCC (Nasional)
+                    </button>
+                </div>
+                <!-- Content -->
+                <div class="md:w-3/4 bg-white rounded-3xl shadow-xl overflow-hidden min-h-[400px] border border-stone-100 p-8" id="agenda-content">
+                    <!-- Konten akan diisi oleh Javascript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: MUBES -->
+        <section id="mubes" class="page-section hidden max-w-4xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-stone-200">
+                <div class="bg-red-900 p-8 text-center text-white">
+                    <h2 class="text-3xl font-serif font-bold">E-Voting Ketua Umum</h2>
+                    <p class="text-red-200 text-sm mt-2">Musyawarah Besar VDV Periode Baru</p>
+                </div>
+                <div class="p-8" id="mubes-content">
+                    <!-- Konten Voting diisi JS -->
+                    <div class="text-center py-12">
+                        <i data-lucide="loader" class="w-10 h-10 animate-spin mx-auto mb-4"></i>
+                        <p>Memuat Data Voting...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: LOGIN -->
+        <section id="login" class="page-section hidden max-w-md mx-auto py-12">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 border border-stone-100 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-red-900 via-red-800 to-amber-500"></div>
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-stone-50 rounded-full flex items-center justify-center mx-auto mb-4 border border-stone-200">
+                        <i data-lucide="user" class="w-8 h-8 text-red-900"></i>
+                    </div>
+                    <h2 class="text-2xl font-serif font-bold text-stone-900">Portal Anggota</h2>
+                    <p class="text-stone-500 text-sm">Masuk untuk mengakses sistem internal.</p>
+                </div>
+                <form onsubmit="handleLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-stone-400 uppercase mb-1 ml-1">Nama Anggota</label>
+                        <input type="text" id="login-name" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-red-900 outline-none" placeholder="Masukkan nama lengkap...">
+                    </div>
+                    <button type="submit" class="w-full bg-red-900 hover:bg-red-800 text-white font-bold py-3.5 rounded-xl shadow-lg transition">Masuk Sistem</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-stone-900 text-stone-400 py-8 border-t-4 border-amber-900 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-white font-serif font-bold text-lg mb-2">VDV FH UNSRAT</h2>
+            <p class="text-sm text-stone-500">&copy; 2024 Verein Der Verfahrensrecht. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- LOGIC SCRIPT -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>

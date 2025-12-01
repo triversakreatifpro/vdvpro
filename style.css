@@ -1,0 +1,86 @@
+/* Animasi Fade In */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.animate-fade-in { animation: fadeIn 0.5s ease-out; }
+.animate-fade-in-up { animation: fadeInUp 0.8s ease-out; }
+.animate-fade-in-down { animation: fadeInDown 0.3s ease-out; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f5f5f4;
+}
+::-webkit-scrollbar-thumb {
+    background: #7f1d1d;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #450a0a;
+}
+
+/* Helper Class for Navbar Active State */
+.nav-btn.active {
+    color: #f59e0b;
+    background-color: rgba(0, 0, 0, 0.2);
+    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+}
+
+.nav-btn {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #d6d3d1;
+    transition: all 0.3s;
+}
+.nav-btn:hover {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.mobile-nav-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 1.125rem;
+    color: #d6d3d1;
+    border-bottom: 1px solid rgba(127, 29, 29, 0.3);
+}
+
+.divisi-box {
+    background-color: #f5f5f4;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    font-weight: bold;
+    color: #57534e;
+    border: 1px solid #e7e5e4;
+    cursor: default;
+    transition: all 0.2s;
+}
+.divisi-box:hover {
+    background-color: white;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
